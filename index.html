@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>New Zealand Data Analytics Portal</title>
+
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #17233c;
+}
+
+header {
+    background: #10233f;
+    color: white;
+    padding: 45px 7%;
+}
+
+header h1 { font-size: 32px; margin: 0 0 12px; }
+header p { color: #cbd6e5; margin: 0; }
+
+nav {
+    background: white;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+nav a {
+    text-decoration: none;
+    color: #17365d;
+    font-weight: bold;
+    margin-right: 25px;
+}
+
+main { padding: 35px 7%; }
+
+.section-title {
+    color: #17365d;
+    margin-top: 45px;
+}
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.kpi, .chart-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px #0000000c;
+}
+
+.kpi h3 { color: #637087; font-size: 14px; }
+.kpi p { font-size: 25px; font-weight: bold; color: #17365d; }
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.chart-card h3 { color: #17365d; }
+
+.chart {
+    width: 100%;
+    height: 420px;
+}
+
+footer {
+    background: #10233f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header h1 { font-size: 25px; }
+    nav a { display: inline-block; margin: 6px 12px 6px 0; }
+    .chart { height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>New Zealand Data Analytics Portal</h1>
+    <p>Economic Performance & Environmental Intelligence</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#gdp">GDP Analysis</a>
+    <a href="#emissions">Emissions Analysis</a>
+</nav>
+
+<main id="home">
+
+    <h2>Explore New Zealand's Data</h2>
+    <p>Interactive analysis of economic growth and greenhouse gas emissions.</p>
+
+    <section id="gdp">
+
+        <h2 class="section-title">Economic Performance — GDP</h2>
+
+        <div class="kpis">
+            <div class="kpi">
+                <h3>Latest GDP Year</h3>
+                <p>2025</p>
+            </div>
+            <div class="kpi">
+                <h3>Regions Analysed</h3>
+                <p>15</p>
+            </div>
+            <div class="kpi">
+                <h3>Industries Analysed</h3>
+                <p>23</p>
+            </div>
+        </div>
+
+        <div class="charts">
+
+            <div class="chart-card">
+                <h3>National GDP Trend (2000–2025)</h3>
+                <div id="gdpTrend" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Regional GDP Comparison (2025)</h3>
+                <div id="gdpRegions" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>GDP by Industry — Auckland (2024)</h3>
+                <div id="gdpIndustry" class="chart"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="emissions">
+
+        <h2 class="section-title">Environmental Performance — Greenhouse Gas Emissions</h2>
+
+        <div class="kpis">
+            <div class="kpi">
+                <h3>Latest Emissions Year</h3>
+                <p>2024</p>
+            </div>
+            <div class="kpi">
+                <h3>Regions Analysed</h3>
+                <p>16</p>
+            </div>
+            <div class="kpi">
+                <h3>Highest Individual Gas</h3>
+                <p>Methane</p>
+            </div>
+        </div>
+
+        <div class="charts">
+
+            <div class="chart-card">
+                <h3>National Emissions Trend (2007–2024)</h3>
+                <div id="emissionsTrend" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Regional Emissions (2024)</h3>
+                <div id="emissionsRegions" class="chart"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Emissions by Individual Gas (2024)</h3>
+                <div id="emissionsGases" class="chart"></div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<section id="methodology" class="section">
+    <h2>Data Sources & Methodology</h2>
+
+    <div class="chart-container">
+        <h3>Data Sources</h3>
+        <p>
+            This portal uses official statistical datasets from
+            Statistics New Zealand (Stats NZ).
+        </p>
+        <ul>
+            <li>Regional Gross Domestic Product – Year Ended March 2025</li>
+            <li>Greenhouse Gas Emissions – Regional and National Data</li>
+        </ul>
+    </div>
+
+    <div class="chart-container">
+        <h3>Methodology</h3>
+        <ul>
+            <li>Data cleaning and preprocessing using Python and Pandas.</li>
+            <li>GDP analysis by region, industry, and year.</li>
+            <li>Greenhouse gas emissions analysis by region, year, and gas type.</li>
+            <li>Interactive data visualisation using Plotly.js.</li>
+        </ul>
+    </div>
+
+    <div class="chart-container">
+        <h3>Data Interpretation</h3>
+        <p>
+            GDP and emissions datasets cover different reporting periods.
+            Comparisons should therefore be interpreted within their
+            respective time ranges.
+        </p>
+    </div>
+</section>
+
+<footer>
+    New Zealand Data Analytics Portal | Data Science Project
+</footer>
+
+<script>
+const data = {"gdp_trend": [{"Year": 2000, "Data_value": 113229.0}, {"Year": 2001, "Data_value": 119839.0}, {"Year": 2002, "Data_value": 128712.0}, {"Year": 2003, "Data_value": 135181.0}, {"Year": 2004, "Data_value": 144502.0}, {"Year": 2005, "Data_value": 154559.0}, {"Year": 2006, "Data_value": 162937.0}, {"Year": 2007, "Data_value": 172005.0}, {"Year": 2008, "Data_value": 186672.0}, {"Year": 2009, "Data_value": 189841.0}, {"Year": 2010, "Data_value": 194771.0}, {"Year": 2011, "Data_value": 203855.0}, {"Year": 2012, "Data_value": 213235.0}, {"Year": 2013, "Data_value": 217860.0}, {"Year": 2014, "Data_value": 232839.0}, {"Year": 2015, "Data_value": 242817.0}, {"Year": 2016, "Data_value": 255454.0}, {"Year": 2017, "Data_value": 271471.0}, {"Year": 2018, "Data_value": 290717.0}, {"Year": 2019, "Data_value": 305998.0}, {"Year": 2020, "Data_value": 323437.0}, {"Year": 2021, "Data_value": 328948.0}, {"Year": 2022, "Data_value": 358725.0}, {"Year": 2023, "Data_value": 393856.0}, {"Year": 2024, "Data_value": 417481.0}, {"Year": 2025, "Data_value": 431457.0}], "gdp_regions": [{"Series_title_2": "Auckland", "Data_value": 161800.0}, {"Series_title_2": "Canterbury", "Data_value": 55505.0}, {"Series_title_2": "Wellington", "Data_value": 51317.0}, {"Series_title_2": "Waikato", "Data_value": 38306.0}, {"Series_title_2": "Bay of Plenty", "Data_value": 25041.0}, {"Series_title_2": "Otago", "Data_value": 19269.0}, {"Series_title_2": "Manawatu-Whanganui", "Data_value": 17146.0}, {"Series_title_2": "Hawke's Bay", "Data_value": 12580.0}, {"Series_title_2": "Northland", "Data_value": 11645.0}, {"Series_title_2": "Taranaki", "Data_value": 11088.0}, {"Series_title_2": "Southland", "Data_value": 9943.0}, {"Series_title_2": "Tasman/Nelson", "Data_value": 7788.0}, {"Series_title_2": "Marlborough", "Data_value": 4249.0}, {"Series_title_2": "Gisborne", "Data_value": 3093.0}, {"Series_title_2": "West Coast", "Data_value": 2687.0}], "gdp_industry": [{"Series_title_3": "Professional, Scientific, and Technical Services", "Data_value": 17232.0}, {"Series_title_3": "Financial and Insurance Services", "Data_value": 16657.0}, {"Series_title_3": "GST on Production, Import Duties and Other Taxes", "Data_value": 13189.0}, {"Series_title_3": "Construction", "Data_value": 12631.0}, {"Series_title_3": "Manufacturing", "Data_value": 12014.0}, {"Series_title_3": "Rental, Hiring and Real Estate Services", "Data_value": 11697.0}, {"Series_title_3": "Health Care and Social Assistance", "Data_value": 10393.0}, {"Series_title_3": "Owner-Occupied Property Operation", "Data_value": 9983.0}, {"Series_title_3": "Information Media, Telecommunications and Other Services", "Data_value": 9934.0}, {"Series_title_3": "Wholesale Trade", "Data_value": 9934.0}, {"Series_title_3": "Transport, Postal and Warehousing", "Data_value": 7558.0}, {"Series_title_3": "Retail Trade", "Data_value": 7040.0}, {"Series_title_3": "Education and Training", "Data_value": 6179.0}, {"Series_title_3": "Primary Manufacturing", "Data_value": 6093.0}, {"Series_title_3": "Other Manufacturing", "Data_value": 5921.0}, {"Series_title_3": "Public Administration and Safety", "Data_value": 4553.0}, {"Series_title_3": "Administrative and Support Services", "Data_value": 3745.0}, {"Series_title_3": "Food and beverage services", "Data_value": 2630.0}, {"Series_title_3": "Forestry, Fishing, Mining, Electricity, Gas, Water and Waste Services", "Data_value": 2219.0}, {"Series_title_3": "Electricity, Gas, Water, and Waste services", "Data_value": 1928.0}, {"Series_title_3": "Accommodation", "Data_value": 640.0}, {"Series_title_3": "Forestry, Fishing, and Mining", "Data_value": 291.0}, {"Series_title_3": "Agriculture", "Data_value": 284.0}], "emissions_trend": [{"Year": 2007, "Value": 86183.95}, {"Year": 2008, "Value": 86197.62}, {"Year": 2009, "Value": 82920.62}, {"Year": 2010, "Value": 83460.84}, {"Year": 2011, "Value": 83181.9}, {"Year": 2012, "Value": 85671.96}, {"Year": 2013, "Value": 84764.4}, {"Year": 2014, "Value": 85455.88}, {"Year": 2015, "Value": 85557.4}, {"Year": 2016, "Value": 83538.14}, {"Year": 2017, "Value": 85132.77}, {"Year": 2018, "Value": 85605.87}, {"Year": 2019, "Value": 86806.35}, {"Year": 2020, "Value": 82559.0}, {"Year": 2021, "Value": 82680.72}, {"Year": 2022, "Value": 79390.85}, {"Year": 2023, "Value": 78778.46}, {"Year": 2024, "Value": 77983.59}], "emissions_regions": [{"Area": "Waikato Region", "Value": 14550.91}, {"Area": "Canterbury Region", "Value": 12221.68}, {"Area": "Auckland Region", "Value": 11645.62}, {"Area": "Southland Region", "Value": 6342.57}, {"Area": "Manawat\u016b-Whanganui Region", "Value": 5570.45}, {"Area": "Otago Region", "Value": 5170.43}, {"Area": "Taranaki Region", "Value": 5095.18}, {"Area": "Hawke's Bay Region", "Value": 3534.59}, {"Area": "Northland Region", "Value": 3306.12}, {"Area": "Bay of Plenty Region", "Value": 3226.62}, {"Area": "Wellington Region", "Value": 3191.69}, {"Area": "Gisborne Region", "Value": 1244.27}, {"Area": "West Coast Region", "Value": 1097.3}, {"Area": "Tasman Region", "Value": 757.34}, {"Area": "Marlborough Region", "Value": 721.61}, {"Area": "Nelson Region", "Value": 307.21}], "emissions_gases": [{"Gas": "Methane", "Value": 35936.6}, {"Gas": "Carbon Dioxide", "Value": 34224.94}, {"Gas": "Nitrous Oxide", "Value": 6817.17}, {"Gas": "Fluorinated Gases", "Value": 1004.76}]};
+
+const commonLayout = {
+    template: "plotly_white",
+    autosize: true,
+    margin: {l: 65, r: 25, t: 45, b: 55}
+};
+
+Plotly.newPlot("gdpTrend", [{
+    x: data.gdp_trend.map(d => d.Year),
+    y: data.gdp_trend.map(d => d.Data_value),
+    type: "scatter",
+    mode: "lines+markers",
+    name: "GDP"
+}], {
+    ...commonLayout,
+    xaxis: {title: "Year"},
+    yaxis: {title: "GDP value (source units)"}
+}, {responsive: true});
+
+Plotly.newPlot("gdpRegions", [{
+    x: data.gdp_regions.map(d => d.Data_value),
+    y: data.gdp_regions.map(d => d.Series_title_2),
+    type: "bar",
+    orientation: "h"
+}], {
+    ...commonLayout,
+    xaxis: {title: "GDP value (source units)"},
+    yaxis: {automargin: true},
+    margin: {l: 130, r: 25, t: 45, b: 55}
+}, {responsive: true});
+
+Plotly.newPlot("gdpIndustry", [{
+    x: data.gdp_industry.map(d => d.Data_value),
+    y: data.gdp_industry.map(d => d.Series_title_3),
+    type: "bar",
+    orientation: "h"
+}], {
+    ...commonLayout,
+    xaxis: {title: "GDP value (source units)"},
+    yaxis: {automargin: true},
+    margin: {l: 190, r: 25, t: 45, b: 55}
+}, {responsive: true});
+
+Plotly.newPlot("emissionsTrend", [{
+    x: data.emissions_trend.map(d => d.Year),
+    y: data.emissions_trend.map(d => d.Value),
+    type: "scatter",
+    mode: "lines+markers",
+    name: "Emissions"
+}], {
+    ...commonLayout,
+    xaxis: {title: "Year"},
+    yaxis: {title: "Kilotonnes CO₂ equivalent"}
+}, {responsive: true});
+
+Plotly.newPlot("emissionsRegions", [{
+    x: data.emissions_regions.map(d => d.Value),
+    y: data.emissions_regions.map(d => d.Area),
+    type: "bar",
+    orientation: "h"
+}], {
+    ...commonLayout,
+    xaxis: {title: "Kilotonnes CO₂ equivalent"},
+    yaxis: {automargin: true},
+    margin: {l: 155, r: 25, t: 45, b: 55}
+}, {responsive: true});
+
+Plotly.newPlot("emissionsGases", [{
+    labels: data.emissions_gases.map(d => d.Gas),
+    values: data.emissions_gases.map(d => d.Value),
+    type: "pie",
+    hole: 0.4
+}], {
+    ...commonLayout,
+    showlegend: true
+}, {responsive: true});
+
+</script>
+
+</body>
+</html>
